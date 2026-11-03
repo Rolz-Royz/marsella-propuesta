@@ -705,3 +705,20 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .name-lines li { display: grid; gap: 4px; }
 .name-lines a { font: 400 clamp(1.5rem, 2.6vw, 2rem)/1.1 var(--f-display); color: var(--ink); text-decoration: none; }
 .form .check { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: .92rem; }
+
+/* ---------- WhatsApp ---------- */
+.btn.wa { --btn-bg: #25d366; --btn-ink: #06210f; background: #25d366; color: #06210f; border-color: #25d366; }
+.btn.wa:hover { background: transparent; color: #25d366; }
+.icon.wa-ico { fill: currentColor; stroke: none; width: 1.25em; height: 1.25em; flex: none; }
+.actbar a .icon.wa-ico { width: 22px; height: 22px; fill: #25d366; color: #25d366; }
+.menu-foot .wa-ico { fill: #25d366; }
+.wa-fab { display: none; }
+@media (min-width: 960px) {
+  .wa-fab { position: fixed; z-index: 44; right: 22px; bottom: 22px; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px 0 16px; border-radius: 99px; background: #25d366; color: #06210f; text-decoration: none; font: 500 .8rem/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .55); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .wa-fab .icon { width: 26px; height: 26px; fill: #06210f; }
+  .wa-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(0, 0, 0, .6); }
+}
+.faq-more { margin-top: clamp(28px, 4vw, 44px); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 22px 24px; border: 1px solid var(--line); border-radius: 10px; }
+.faq-more p { margin: 0; font-size: 1.05rem; }
+.name-lines .btn.wa { justify-self: start; }
+.form .btn-row { gap: 12px; }

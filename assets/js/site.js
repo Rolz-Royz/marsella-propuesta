@@ -217,8 +217,11 @@
       const body = encodeURIComponent(lines.filter(Boolean).join('\n'));
       const subj = encodeURIComponent(es ? `Cotización · ${d.event}` : `Quote request · ${d.event}`);
       sent.querySelector('[data-mail]').href = `mailto:marsellaeventvenue@gmail.com?subject=${subj}&body=${body}`;
-      sent.querySelector('[data-sms]').href = `sms:+13855289529?&body=${body}`;
-      const btn = form.querySelector('[data-send]');
+      const wa = `https://wa.me/13855289529?text=${body}`;
+      sent.querySelectorAll('[data-wa]').forEach((a) => { a.href = wa; });
+      const viaWa = !!(e.submitter && e.submitter.hasAttribute('data-wa-send'));
+      if (viaWa) window.open(wa, '_blank', 'noopener');
+      const btn = (e.submitter && e.submitter.hasAttribute('data-send')) ? e.submitter : form.querySelector('[data-send]');
       const label = btn.textContent;
       btn.disabled = true; btn.textContent = btn.dataset.sending;
       let saved = false;
@@ -231,7 +234,7 @@
             body: JSON.stringify({
               name: d.name.trim(), phone: (d.phone || '').trim(), email: (d.email || '').trim(), event_type: d.event,
               event_date: d.date || '', guests: d.guests || '', services: [...(rent ? [rent] : []), ...(d.services ? d.services.split(', ') : []), ...fd.getAll('want')], preferred_language: d.lang || '',
-              message: (d.msg || '').trim(), site_language: form.dataset.lang, source_page: location.pathname,
+              message: (d.msg || '').trim(), site_language: form.dataset.lang, source_page: location.pathname + (viaWa ? ' (whatsapp)' : ''),
             }),
           });
           clearTimeout(t); saved = res.ok;
