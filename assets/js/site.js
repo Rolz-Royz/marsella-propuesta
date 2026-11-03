@@ -209,10 +209,11 @@
       const fd = new FormData(form);
       const d = Object.fromEntries(fd);
       d.want = fd.getAll('want').join(', ');
+      const rent = [d.rental, d.midnight ? (form.dataset.lang === 'es' ? 'Hasta medianoche' : 'Til midnight') : ''].filter(Boolean).join(' + ');
       const es = form.dataset.lang === 'es';
       const lines = es
-        ? ['Hola, quiero una cotización en Marsella Event Venue.', `Nombre: ${d.name}`, `Teléfono: ${d.phone || '-'}`, `Correo: ${d.email || '-'}`, `Evento: ${d.event}`, `Fecha: ${d.date || 'por definir'}`, `Invitados: ${d.guests || 'por definir'}`, `Servicios y extras: ${d.services || 'por definir'}`, `También quiero: ${d.want || '-'}`, `Idioma: ${d.lang}`, d.msg ? `Mensaje: ${d.msg}` : '']
-        : ["Hi, I'd like a quote from Marsella Event Venue.", `Name: ${d.name}`, `Phone: ${d.phone || '-'}`, `Email: ${d.email || '-'}`, `Event: ${d.event}`, `Date: ${d.date || 'not set'}`, `Guests: ${d.guests || 'not set'}`, `Services and extras: ${d.services || 'not set'}`, `I also want: ${d.want || '-'}`, `Language: ${d.lang}`, d.msg ? `Message: ${d.msg}` : ''];
+        ? ['Hola, quiero una cotización en Marsella Event Venue.', `Nombre: ${d.name}`, `Teléfono: ${d.phone || '-'}`, `Correo: ${d.email || '-'}`, `Evento: ${d.event}`, rent ? `Renta: ${rent}` : '', `Fecha: ${d.date || 'por definir'}`, `Invitados: ${d.guests || 'por definir'}`, `Servicios y extras: ${d.services || 'por definir'}`, `También quiero: ${d.want || '-'}`, `Idioma: ${d.lang}`, d.msg ? `Mensaje: ${d.msg}` : '']
+        : ["Hi, I'd like a quote from Marsella Event Venue.", `Name: ${d.name}`, `Phone: ${d.phone || '-'}`, `Email: ${d.email || '-'}`, `Event: ${d.event}`, rent ? `Rental: ${rent}` : '', `Date: ${d.date || 'not set'}`, `Guests: ${d.guests || 'not set'}`, `Services and extras: ${d.services || 'not set'}`, `I also want: ${d.want || '-'}`, `Language: ${d.lang}`, d.msg ? `Message: ${d.msg}` : ''];
       const body = encodeURIComponent(lines.filter(Boolean).join('\n'));
       const subj = encodeURIComponent(es ? `Cotización · ${d.event}` : `Quote request · ${d.event}`);
       sent.querySelector('[data-mail]').href = `mailto:marsellaeventvenue@gmail.com?subject=${subj}&body=${body}`;
@@ -229,7 +230,7 @@
             headers: { 'Content-Type': 'application/json', 'X-App-Id': B44_APP },
             body: JSON.stringify({
               name: d.name.trim(), phone: (d.phone || '').trim(), email: (d.email || '').trim(), event_type: d.event,
-              event_date: d.date || '', guests: d.guests || '', services: [...(d.services ? d.services.split(', ') : []), ...fd.getAll('want')], preferred_language: d.lang || '',
+              event_date: d.date || '', guests: d.guests || '', services: [...(rent ? [rent] : []), ...(d.services ? d.services.split(', ') : []), ...fd.getAll('want')], preferred_language: d.lang || '',
               message: (d.msg || '').trim(), site_language: form.dataset.lang, source_page: location.pathname,
             }),
           });
