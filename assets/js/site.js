@@ -5,6 +5,11 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
   };
 
+  // ---- Dated announcements: [data-until] hides once that moment passes, [data-after] shows from then on ----
+  const now = Date.now();
+  document.querySelectorAll('[data-until]').forEach((el) => { if (now > Date.parse(el.dataset.until)) el.hidden = true; });
+  document.querySelectorAll('[data-after]').forEach((el) => { if (now > Date.parse(el.dataset.after)) el.hidden = false; });
+
   // ---- Day / night: every [data-phase] shows its own phase until the visitor flips the switch ----
   const TKEY = 'marsella-time';
   const sess = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* private mode */ } } };
