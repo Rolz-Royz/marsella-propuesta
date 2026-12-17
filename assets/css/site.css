@@ -664,7 +664,7 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 @media (min-width: 900px) { .staff-grid { grid-template-columns: 1.7fr 1fr; align-items: stretch; } .staff-wide, .staff-tall { aspect-ratio: auto; min-height: 480px; } }
 
 /* ---------- venue-only rental prices (pricing page, home teaser, weeknights, celebrations) ---------- */
-.rent-sec[data-eff], .rent-teaser[data-eff] { --bg: #0d0e1c; --bg-2: #121429; --panel: #16182c; --ink: #f2efe8; --ink-2: #cdc8d8; --ink-3: #a7a1b6; --line: #2c2e48; --gold: #d6b36a; --gold-ink: #d6b36a; --btn-bg: #d6b36a; --btn-ink: #14121b; background-color: #0d0e1c; color: var(--ink); }
+.rent-sec[data-eff], .rent-teaser[data-eff], .halal[data-eff] { --bg: #0d0e1c; --bg-2: #121429; --panel: #16182c; --ink: #f2efe8; --ink-2: #cdc8d8; --ink-3: #a7a1b6; --line: #2c2e48; --gold: #d6b36a; --gold-ink: #d6b36a; --btn-bg: #d6b36a; --btn-ink: #14121b; background-color: #0d0e1c; color: var(--ink); }
 .sec-head.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .rate-grid { display: grid; gap: clamp(14px, 2vw, 24px); }
 @media (min-width: 900px) { .rate-grid.rate-2 { grid-template-columns: 1.35fr 1fr; align-items: start; } }
@@ -703,7 +703,14 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .rt-sub { font-size: .76rem; color: var(--ink-2); }
 .name-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .name-lines li { display: grid; gap: 4px; }
-.name-lines a { font: 400 clamp(1.5rem, 2.6vw, 2rem)/1.1 var(--f-display); color: var(--ink); text-decoration: none; }
+.name-lines a:not(.btn) { font: 400 clamp(1.5rem, 2.6vw, 2rem)/1.1 var(--f-display); color: var(--ink); text-decoration: none; }
+/* ---------- halal catering (services page) ---------- */
+.halal-head { display: grid; gap: 22px; align-items: end; margin-bottom: clamp(24px, 3vw, 40px); }
+@media (min-width: 900px) { .halal-head { grid-template-columns: minmax(0, 1.4fr) auto; } }
+.halal-head .btn-row { margin: 0; }
+.halal-grid { display: grid; gap: clamp(10px, 1.4vw, 16px); grid-template-columns: 1fr 1fr; }
+@media (min-width: 900px) { .halal-grid { grid-template-columns: repeat(4, 1fr); } }
+.halal-grid .frame { aspect-ratio: 4 / 5; border-radius: 10px; }
 .form .check { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: .92rem; }
 
 /* ---------- WhatsApp ---------- */

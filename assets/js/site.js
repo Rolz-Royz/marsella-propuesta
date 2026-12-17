@@ -192,7 +192,7 @@
 
   // ---- Quote form: validate, save the request in Base44 (Inquiry), and fall back to email or text if that fails ----
   const B44_APP = '6acb0b2e48d69d259ca33e1b';
-  const onLiveHost = () => /\.base44\.app$/.test(location.hostname);
+  const onLiveHost = () => /(^|\.)marsellaevents\.com$|\.base44\.app$/.test(location.hostname);
   const form = document.querySelector('[data-quote-form]');
   if (form) {
     const sent = document.querySelector('[data-sent]');
