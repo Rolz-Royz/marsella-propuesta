@@ -664,7 +664,7 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 @media (min-width: 900px) { .staff-grid { grid-template-columns: 1.7fr 1fr; align-items: stretch; } .staff-wide, .staff-tall { aspect-ratio: auto; min-height: 480px; } }
 
 /* ---------- venue-only rental prices (pricing page, home teaser, weeknights, celebrations) ---------- */
-.rent-sec[data-eff], .rent-teaser[data-eff], .halal[data-eff], .nye-band[data-eff], .nye[data-eff] { --bg: #0d0e1c; --bg-2: #121429; --panel: #16182c; --ink: #f2efe8; --ink-2: #cdc8d8; --ink-3: #a7a1b6; --line: #2c2e48; --gold: #d6b36a; --gold-ink: #d6b36a; --btn-bg: #d6b36a; --btn-ink: #14121b; background-color: #0d0e1c; color: var(--ink); }
+.rent-sec[data-eff], .rent-teaser[data-eff], .halal[data-eff] { --bg: #0d0e1c; --bg-2: #121429; --panel: #16182c; --ink: #f2efe8; --ink-2: #cdc8d8; --ink-3: #a7a1b6; --line: #2c2e48; --gold: #d6b36a; --gold-ink: #d6b36a; --btn-bg: #d6b36a; --btn-ink: #14121b; background-color: #0d0e1c; color: var(--ink); }
 .sec-head.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .rate-grid { display: grid; gap: clamp(14px, 2vw, 24px); }
 @media (min-width: 900px) { .rate-grid.rate-2 { grid-template-columns: 1.35fr 1fr; align-items: start; } }
@@ -704,67 +704,6 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .name-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .name-lines li { display: grid; gap: 4px; }
 .name-lines a:not(.btn) { font: 400 clamp(1.5rem, 2.6vw, 2rem)/1.1 var(--f-display); color: var(--ink); text-decoration: none; }
-/* ---------- New Year's Eve gala 2027 (announcement band + page) ---------- */
-.nye-band { position: relative; padding-block: clamp(28px, 4vw, 44px); border-block: 1px solid rgba(214, 179, 106, .45); background-image: radial-gradient(ellipse 60% 120% at 85% 50%, rgba(214, 179, 106, .14), transparent 70%); }
-.nye-band[hidden], .nye-past[hidden], .nye-top[hidden] { display: none; }
-.nye-top { display: flex; align-items: center; justify-content: center; gap: 10px 18px; flex-wrap: wrap; padding: 10px clamp(16px, 4vw, 40px); background: linear-gradient(90deg, #b8934a, #e3c681 50%, #b8934a); color: #14121b; text-decoration: none; text-align: center; font-size: .92rem; line-height: 1.35; }
-.nye-top-tag { padding: 3px 10px; border-radius: 99px; background: #14121b; color: #e3c681; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
-.nye-top-txt b { font-weight: 500; }
-.nye-top-go { display: inline-flex; align-items: center; gap: 6px; font-size: .74rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid currentColor; white-space: nowrap; }
-.nye-top-go .icon { width: 14px; height: 14px; transition: transform .3s var(--ease); }
-.nye-top:hover .nye-top-go .icon { transform: translateX(3px); }
-.nye-top:focus-visible { outline: 2px solid #14121b; outline-offset: -4px; }
-.nye-top-date, .nye-top-short, .nye-top-sub { display: none; }
-body:has(.nye-top:not([hidden])) .hero { min-height: calc(100svh - 70px - 44px); }
-/* Mobile: a small midnight "ticket" with a gold date stub, gold-foil title, twinkles and a slow light sweep. */
-@media (max-width: 599px) {
-  .nye-top { position: relative; isolation: isolate; overflow: hidden; flex-wrap: nowrap; justify-content: flex-start; gap: 12px; padding: 12px 14px 12px 12px; text-align: left; color: #f2efe8;
-    background: radial-gradient(120% 140% at 100% 0%, rgba(214, 179, 106, .28), transparent 55%), radial-gradient(90% 120% at 0% 100%, rgba(120, 90, 190, .22), transparent 60%), #0d0e1c;
-    border-bottom: 1px solid rgba(214, 179, 106, .55); box-shadow: inset 0 1px 0 rgba(243, 215, 156, .35); }
-  .nye-top::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(100deg, transparent 30%, rgba(243, 215, 156, .22) 45%, transparent 60%); transform: translateX(-100%); animation: nye-sweep 5.5s var(--ease) 1s infinite; }
-  .nye-top::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(1.5px 1.5px at 62% 22%, #f3d79c, transparent), radial-gradient(1px 1px at 74% 70%, #f3d79c, transparent), radial-gradient(1.5px 1.5px at 86% 30%, #fff3d6, transparent), radial-gradient(1px 1px at 52% 78%, #f3d79c, transparent), radial-gradient(1px 1px at 93% 82%, #fff3d6, transparent), radial-gradient(1.5px 1.5px at 40% 18%, #f3d79c, transparent);
-    animation: nye-twinkle 2.6s ease-in-out infinite alternate; }
-  .nye-top-tag, .nye-top-long, .nye-top-meta, .nye-top-go-t { display: none; }
-  .nye-top-date { flex: none; display: grid; place-items: center; align-content: center; width: 46px; height: 50px; border-radius: 8px; background: linear-gradient(160deg, #f3d79c, #c9a35a 55%, #a7843f); color: #14121b; box-shadow: 0 4px 14px rgba(214, 179, 106, .3), inset 0 1px 0 rgba(255, 255, 255, .5); }
-  .nye-top-date b { font: 400 1.35rem/1 var(--f-display); }
-  .nye-top-date small { margin-top: 2px; font-size: .56rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
-  .nye-top-txt { display: grid; gap: 3px; min-width: 0; }
-  .nye-top-short { display: block; font: 400 1.08rem/1.15 var(--f-display); color: #f3d79c; }
-  .nye-top-sub { display: block; font-size: .72rem; letter-spacing: .06em; color: #cdc8d8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .nye-top-go { flex: none; margin-left: auto; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #d6b36a; color: #14121b; box-shadow: 0 0 0 4px rgba(214, 179, 106, .18); }
-  .nye-top-go .icon { width: 16px; height: 16px; }
-  .nye-top:active .nye-top-go { transform: scale(.94); }
-  .nye-top:focus-visible { outline-color: #f3d79c; }
-  body:has(.nye-top:not([hidden])) .hero { min-height: calc(100svh - 70px - 75px); }
-}
-@keyframes nye-sweep { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
-@keyframes nye-twinkle { from { opacity: .35; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .nye-top::before, .nye-top::after { animation: none; } }
-.nye-band-in { display: grid; gap: 20px; align-items: center; }
-@media (min-width: 900px) { .nye-band-in { grid-template-columns: minmax(0, 1fr) auto; gap: 40px; } }
-.nye-band .label { margin: 0 0 8px; color: var(--gold); }
-.nye-band h2 { margin: 0; font: 400 clamp(1.5rem, 3vw, 2.3rem)/1.1 var(--f-display); color: var(--ink); }
-.nye-when { margin: 10px 0 0; color: var(--ink-2); }
-.nye-when b { color: var(--gold); font-weight: 500; }
-.nye-band .btn-row { margin: 0; }
-.nye-past { margin: 0; padding: 16px; text-align: center; background: #d6b36a; color: #14121b; font-weight: 500; }
-.nye-grid { display: grid; gap: clamp(28px, 4vw, 56px); align-items: start; }
-@media (min-width: 960px) { .nye-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
-.nye-info > .label { margin: 0 0 14px; }
-.nye-info a { color: var(--ink); }
-.nye-info h3.nye-incl-h { margin: clamp(28px, 3vw, 40px) 0 16px; }
-.nye-incl { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-.nye-incl li { display: grid; justify-items: center; gap: 10px; padding: 18px 12px; border: 1px solid rgba(214, 179, 106, .4); border-radius: 10px; text-align: center; color: var(--ink); font-size: .95rem; line-height: 1.3; }
-.nye-incl svg { width: 40px; height: 40px; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.nye-card .rate-note { font-family: var(--f-display); font-size: 1.15rem; color: var(--gold); }
-.nye-actions { display: grid; gap: 10px; margin-top: 18px; }
-.nye-actions .btn { justify-content: center; width: 100%; }
-.nye-photos { display: grid; gap: clamp(10px, 1.4vw, 16px); }
-@media (min-width: 720px) { .nye-photos { grid-template-columns: repeat(3, 1fr); } }
-.nye-photos .frame { aspect-ratio: 4 / 5; border-radius: 10px; position: relative; }
-.nye-photos figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 99px; background: rgba(13, 14, 28, .72); color: #f2efe8; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
-
 /* ---------- halal catering (services page) ---------- */
 .halal-head { display: grid; gap: 22px; align-items: end; margin-bottom: clamp(24px, 3vw, 40px); }
 @media (min-width: 900px) { .halal-head { grid-template-columns: minmax(0, 1.4fr) auto; } }
